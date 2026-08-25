@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic 101 Translator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            font-size: 20px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        #output {
+            white-space: pre-wrap;
+            border: 1px solid #aaa;
+            padding: 15px;
+            min-height: 50px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Arabic 101 Translator</h1>
+
+<textarea id="input" placeholder="Type English or paste Arabic 101 text here"></textarea>
+
+<br>
+
+<button onclick="englishToArabic()">English → Arabic 101</button>
+<button onclick="arabicToEnglish()">Arabic 101 → English</button>
+
+<h2>Result:</h2>
+<div id="output"></div>
+
+<script>
+
+// Standard Arabic (101) keyboard mapping
+
+const englishToArabicMap = {
+    "q": "ض",
+    "w": "ص",
+    "e": "ث",
+    "r": "ق",
+    "t": "ف",
+    "y": "غ",
+    "u": "ع",
+    "i": "ه",
+    "o": "خ",
+    "p": "ح",
+    "[": "ج",
+    "]": "د",
+
+    "a": "ش",
+    "s": "س",
+    "d": "ي",
+    "f": "ب",
+    "g": "ل",
+    "h": "ا",
+    "j": "ت",
+    "k": "ن",
+    "l": "م",
+    ";": "ك",
+    "'": "ط",
+
+    "z": "ئ",
+    "x": "ء",
+    "c": "ؤ",
+    "v": "ر",
+    "b": "لا",
+    "n": "ى",
+    "m": "ة",
+    ",": "و",
+    ".": "ز",
+    "/": "ظ",
+
+    // Numbers
+    "1": "١",
+    "2": "٢",
+    "3": "٣",
+    "4": "٤",
+    "5": "٥",
+    "6": "٦",
+    "7": "٧",
+    "8": "٨",
+    "9": "٩",
+    "0": "٠",
+
+    // Punctuation
+    "-": "-",
+    "=": "="
+};
+
+
+// Create reverse mapping automatically
+
+const arabicToEnglishMap = {};
+
+for (const key in englishToArabicMap) {
+    arabicToEnglishMap[englishToArabicMap[key]] = key;
+}
+
+
+// English → Arabic
+
+function englishToArabic() {
+
+    const text = document.getElementById("input").value;
+
+    let result = "";
+
+    for (const char of text) {
+
+        const lower = char.toLowerCase();
+
+        if (englishToArabicMap[lower]) {
+            result += englishToArabicMap[lower];
+        } else {
+            result += char;
+        }
+    }
+
+    document.getElementById("output").textContent = result;
+}
+
+
+// Arabic → English
+
+function arabicToEnglish() {
+
+    const text = document.getElementById("input").value;
+
+    let result = "";
+
+    for (const char of text) {
+
+        if (arabicToEnglishMap[char]) {
+            result += arabicToEnglishMap[char];
+        } else {
+            result += char;
+        }
+    }
+
+    document.getElementById("output").textContent = result;
+}
+
+</script>
+
+</body>
+</html>
