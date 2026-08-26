@@ -3,60 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Arabic 101 Translator</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #4b2c69 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #173b5c 0%, transparent 35%),
+                #11121a;
+
+            color: #f5f5f7;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+
+            background: rgba(25, 26, 38, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+
+            font-size: 32px;
+            letter-spacing: -1px;
+
+            background: linear-gradient(90deg, #d9b4ff, #f4d58d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #a9a9b5;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .box-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 9px;
+
+            font-size: 14px;
+            font-weight: bold;
+            color: #c9c9d4;
         }
 
         textarea {
             width: 100%;
-            height: 120px;
+            min-height: 150px;
+
+            resize: vertical;
+
+            padding: 18px;
+
+            border-radius: 15px;
+            border: 1px solid #363746;
+
+            background: #171821;
+            color: #ffffff;
+
             font-size: 20px;
-            box-sizing: border-box;
-            margin-bottom: 10px;
+            line-height: 1.6;
+
+            outline: none;
+
+            transition: 0.2s;
         }
 
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-right: 5px;
+        textarea:focus {
+            border-color: #9b6dcc;
+
+            box-shadow:
+                0 0 0 3px rgba(155, 109, 204, 0.15);
+        }
+
+        #input {
+            direction: auto;
         }
 
         #output {
+            min-height: 150px;
+
+            padding: 18px;
+
+            border-radius: 15px;
+            border: 1px solid #363746;
+
+            background: #171821;
+
+            color: #ffffff;
+
+            font-size: 22px;
+            line-height: 1.6;
+
             white-space: pre-wrap;
-            border: 1px solid #aaa;
-            padding: 15px;
-            min-height: 50px;
-            font-size: 24px;
+            overflow-wrap: break-word;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+
+            margin: 18px 0;
+
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+
+            padding: 12px 18px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s,
+                filter 0.15s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .translate {
+            flex: 1;
+
+            background: linear-gradient(135deg, #8056ad, #a66bd1);
+            color: white;
+        }
+
+        .reverse {
+            flex: 1;
+
+            background: linear-gradient(135deg, #9b7040, #c49755);
+            color: white;
+        }
+
+        .secondary {
+            background: #292b38;
+            color: #ddddE7;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 25px;
+            margin-bottom: 9px;
+        }
+
+        .copy-button {
+            padding: 7px 12px;
+            font-size: 13px;
+
+            background: #292b38;
+            color: #ddddE7;
+        }
+
+        .info {
+            margin-top: 25px;
+
+            padding: 15px 18px;
+
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            color: #a9a9b5;
+
+            font-size: 13px;
+            line-height: 1.6;
+
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #666875;
+
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 22px;
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .logo {
+                font-size: 40px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .translate,
+            .reverse {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<h1>Arabic 101 Translator</h1>
+<div class="container">
 
-<textarea id="input" placeholder="Type English or paste Arabic 101 text here"></textarea>
+    <div class="header">
+        <div class="logo">ع</div>
 
-<br>
+        <h1>Arabic 101 Translator</h1>
 
-<button onclick="englishToArabic()">English → Arabic 101</button>
-<button onclick="arabicToEnglish()">Arabic 101 → English</button>
+        <div class="subtitle">
+            Convert between English and the Arabic 101 keyboard layout
+        </div>
+    </div>
 
-<h2>Result:</h2>
-<div id="output"></div>
+
+    <div class="box-title">
+        <span>INPUT</span>
+    </div>
+
+    <textarea
+        id="input"
+        placeholder="Type or paste your text here..."
+    ></textarea>
+
+
+    <div class="buttons">
+
+        <button
+            class="translate"
+            onclick="englishToArabic()">
+            English → Arabic 101
+        </button>
+
+        <button
+            class="reverse"
+            onclick="arabicToEnglish()">
+            Arabic 101 → English
+        </button>
+
+    </div>
+
+
+    <div class="output-header">
+
+        <span class="box-title">
+            OUTPUT
+        </span>
+
+        <button
+            class="copy-button"
+            onclick="copyOutput()">
+            📋 Copy
+        </button>
+
+    </div>
+
+
+    <div id="output">
+        Your translated text will appear here.
+    </div>
+
+
+    <div class="buttons">
+
+        <button
+            class="secondary"
+            onclick="clearAll()">
+            🗑 Clear
+        </button>
+
+        <button
+            class="secondary"
+            onclick="swapText()">
+            ⇅ Swap
+        </button>
+
+    </div>
+
+
+    <div class="info">
+        This translator uses the standard Arabic 101 keyboard layout.
+        It converts the characters based on their keyboard positions,
+        rather than translating the Arabic language itself.
+    </div>
+
+
+    <div class="footer">
+        Arabic 101 Translator • Runs entirely in your browser
+    </div>
+
+</div>
+
 
 <script>
 
-// Standard Arabic (101) keyboard mapping
+// ========================================
+// ARABIC 101 KEYBOARD MAPPING
+// ========================================
 
 const englishToArabicMap = {
+
+    // Top row
     "q": "ض",
     "w": "ص",
     "e": "ث",
@@ -70,6 +382,7 @@ const englishToArabicMap = {
     "[": "ج",
     "]": "د",
 
+    // Home row
     "a": "ش",
     "s": "س",
     "d": "ي",
@@ -82,6 +395,7 @@ const englishToArabicMap = {
     ";": "ك",
     "'": "ط",
 
+    // Bottom row
     "z": "ئ",
     "x": "ء",
     "c": "ؤ",
@@ -103,15 +417,13 @@ const englishToArabicMap = {
     "7": "٧",
     "8": "٨",
     "9": "٩",
-    "0": "٠",
-
-    // Punctuation
-    "-": "-",
-    "=": "="
+    "0": "٠"
 };
 
 
-// Create reverse mapping automatically
+// ========================================
+// REVERSE MAPPING
+// ========================================
 
 const arabicToEnglishMap = {};
 
@@ -120,11 +432,14 @@ for (const key in englishToArabicMap) {
 }
 
 
-// English → Arabic
+// ========================================
+// ENGLISH → ARABIC
+// ========================================
 
 function englishToArabic() {
 
-    const text = document.getElementById("input").value;
+    const text =
+        document.getElementById("input").value;
 
     let result = "";
 
@@ -143,24 +458,96 @@ function englishToArabic() {
 }
 
 
-// Arabic → English
+// ========================================
+// ARABIC → ENGLISH
+// ========================================
 
 function arabicToEnglish() {
 
-    const text = document.getElementById("input").value;
+    const text =
+        document.getElementById("input").value;
 
-    let result = "";
+    let result = text;
 
-    for (const char of text) {
+    // Longer sequences first
+    // This is important because "لا"
+    // consists of two characters.
 
-        if (arabicToEnglishMap[char]) {
-            result += arabicToEnglishMap[char];
-        } else {
-            result += char;
-        }
+    const entries =
+        Object.entries(arabicToEnglishMap)
+            .sort((a, b) => b[0].length - a[0].length);
+
+    for (const [arabic, english] of entries) {
+
+        result = result.split(arabic).join(english);
     }
 
     document.getElementById("output").textContent = result;
+}
+
+
+// ========================================
+// COPY
+// ========================================
+
+function copyOutput() {
+
+    const output =
+        document.getElementById("output").textContent;
+
+    if (
+        output &&
+        output !== "Your translated text will appear here."
+    ) {
+        navigator.clipboard.writeText(output);
+
+        const button =
+            document.querySelector(".copy-button");
+
+        button.textContent = "✓ Copied!";
+
+        setTimeout(() => {
+            button.textContent = "📋 Copy";
+        }, 1500);
+    }
+}
+
+
+// ========================================
+// CLEAR
+// ========================================
+
+function clearAll() {
+
+    document.getElementById("input").value = "";
+
+    document.getElementById("output").textContent =
+        "Your translated text will appear here.";
+}
+
+
+// ========================================
+// SWAP
+// ========================================
+
+function swapText() {
+
+    const input =
+        document.getElementById("input");
+
+    const output =
+        document.getElementById("output");
+
+    if (
+        output.textContent !==
+        "Your translated text will appear here."
+    ) {
+
+        input.value = output.textContent;
+
+        output.textContent =
+            "Your translated text will appear here.";
+    }
 }
 
 </script>
